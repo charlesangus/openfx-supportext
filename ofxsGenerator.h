@@ -1,6 +1,6 @@
 /* -*- mode: c++; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4; -*- */
 /* ***** BEGIN LICENSE BLOCK *****
- * This file is part of openfx-supportext <https://github.com/NatronGitHub/openfx-supportext>,
+ * This file is part of openfx-supportext <https://github.com/opennucleon/openfx-supportext>,
  * (C) 2018-2021 The Natron Developers
  * (C) 2013-2018 INRIA
  *
@@ -28,8 +28,8 @@
 #include "ofxsImageEffect.h"
 #include "ofxsMacros.h"
 #include "ofxsRectangleInteract.h"
-#ifdef OFX_EXTENSIONS_NATRON
-#include "ofxNatron.h"
+#ifdef OFX_EXTENSIONS_NUCLEON
+#include "ofxNucleon.h"
 #endif
 
 #define kParamGeneratorExtent "extent"
@@ -68,15 +68,15 @@ enum GeneratorExtentEnum
     eGeneratorExtentDefault,
 };
 
-#define kParamGeneratorFormat kNatronParamFormatChoice
+#define kParamGeneratorFormat kNucleonParamFormatChoice
 #define kParamGeneratorFormatLabel "Format"
 #define kParamGeneratorFormatHint "The output format"
 
-#define kParamGeneratorSize kNatronParamFormatSize
+#define kParamGeneratorSize kNucleonParamFormatSize
 #define kParamGeneratorSizeLabel "Size"
 #define kParamGeneratorSizeHint "The output dimensions of the image in pixels."
 
-#define kParamGeneratorPAR kNatronParamFormatPar
+#define kParamGeneratorPAR kNucleonParamFormatPar
 #define kParamGeneratorPARLabel "Pixel Aspect Ratio"
 #define kParamGeneratorPARHint "Output pixel aspect ratio."
 

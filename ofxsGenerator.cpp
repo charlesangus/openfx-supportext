@@ -1,6 +1,6 @@
 /* -*- mode: c++; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4; -*- */
 /* ***** BEGIN LICENSE BLOCK *****
- * This file is part of openfx-supportext <https://github.com/NatronGitHub/openfx-supportext>,
+ * This file is part of openfx-supportext <https://github.com/opennucleon/openfx-supportext>,
  * (C) 2018-2021 The Natron Developers
  * (C) 2013-2018 INRIA
  *
@@ -35,7 +35,7 @@
 // Some hosts (e.g. Resolve) may not support normalized defaults (setDefaultCoordinateSystem(eCoordinatesNormalised))
 #define kParamDefaultsNormalised "defaultsNormalisedGenerator"
 
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
 #define OFX_COMPONENTS_OK(c) ((c)== ePixelComponentAlpha || (c) == ePixelComponentXY || (c) == ePixelComponentRGB || (c) == ePixelComponentRGBA)
 #else
 #define OFX_COMPONENTS_OK(c) ((c)== ePixelComponentAlpha || (c) == ePixelComponentRGB || (c) == ePixelComponentRGBA)
@@ -146,7 +146,7 @@ GeneratorPlugin::GeneratorPlugin(OfxImageEffectHandle handle,
         case ePixelComponentRGB:
             _supportsRGB = supported;
             break;
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
        case ePixelComponentXY:
             _supportsXY = supported;
             break;
@@ -420,7 +420,7 @@ GeneratorPlugin::getClipPreferences(ClipPreferencesSetter &clipPreferences)
     }
     if (par != 0.) {
         clipPreferences.setPixelAspectRatio(*_dstClip, par);
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
         OfxRectD rod;
         // get the format from time = 0
         if ( getRegionOfDefinition(0, rod) ) { // don't set format if default
@@ -613,9 +613,9 @@ generatorDescribeInContext(PageParamDescriptor *page,
         }
     }
 
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
     // reformat
-    if (reformat && getImageEffectHostDescription()->isNatron) {
+    if (reformat && getImageEffectHostDescription()->isNucleon) {
         BooleanParamDescriptor* param = desc.defineBooleanParam(kParamGeneratorReformat);
         param->setLabel(kParamGeneratorReformatLabel);
         param->setHint(kParamGeneratorReformatHint);
@@ -862,7 +862,7 @@ generatorDescribeInContext(PageParamDescriptor *page,
                 case ePixelComponentRGB:
                     supportsRGB = supported;
                     break;
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
                 case ePixelComponentXY:
                     supportsXY = supported;
                     break;
@@ -921,7 +921,7 @@ generatorDescribeInContext(PageParamDescriptor *page,
                     ++nOptions;
                 }
                 if (supportsXY) {
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
                     assert(outputComponentsMap[param->getNOptions()] == ePixelComponentXY);
                     param->appendOption(kParamGeneratorOutputComponentsOptionXY);
                     if (defaultComponents == ePixelComponentXY) {

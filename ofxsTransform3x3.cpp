@@ -1,6 +1,6 @@
 /* -*- mode: c++; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4; -*- */
 /* ***** BEGIN LICENSE BLOCK *****
- * This file is part of openfx-supportext <https://github.com/NatronGitHub/openfx-supportext>,
+ * This file is part of openfx-supportext <https://github.com/opennucleon/openfx-supportext>,
  * (C) 2018-2021 The Natron Developers
  * (C) 2013-2018 INRIA
  *
@@ -28,7 +28,7 @@
    kFnOfxImageEffectActionGetTransform action was implemented in the Support
    library, that action is never called by the Nuke host.
 
-   The extension was implemented as specified in Natron and in the Support library.
+   The extension was implemented as specified in Nucleon and in the Support library.
 
    @see gHostDescription.canTransform, ImageEffectDescriptor::setCanTransform(),
    and ImageEffect::getTransform().
@@ -1318,7 +1318,7 @@ Transform3x3Describe(ImageEffectDescriptor &desc,
     // ask the host to render all planes
     desc.setPassThroughForNotProcessedPlanes(ePassThroughLevelRenderAllRequestedPlanes);
 #endif
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
     desc.setChannelSelector(ePixelComponentNone);
 #endif
 }
@@ -1338,7 +1338,7 @@ Transform3x3DescribeInContextBegin(ImageEffectDescriptor &desc,
 
     srcClip->addSupportedComponent(ePixelComponentRGBA);
     srcClip->addSupportedComponent(ePixelComponentRGB);
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
     srcClip->addSupportedComponent(ePixelComponentXY);
 #endif
     srcClip->addSupportedComponent(ePixelComponentAlpha);
@@ -1368,7 +1368,7 @@ Transform3x3DescribeInContextBegin(ImageEffectDescriptor &desc,
     ClipDescriptor *dstClip = desc.defineClip(kOfxImageEffectOutputClipName);
     dstClip->addSupportedComponent(ePixelComponentRGBA);
     dstClip->addSupportedComponent(ePixelComponentRGB);
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
     dstClip->addSupportedComponent(ePixelComponentXY);
 #endif
     dstClip->addSupportedComponent(ePixelComponentAlpha);

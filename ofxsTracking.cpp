@@ -1,6 +1,6 @@
 /* -*- mode: c++; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4; -*- */
 /* ***** BEGIN LICENSE BLOCK *****
- * This file is part of openfx-supportext <https://github.com/NatronGitHub/openfx-supportext>,
+ * This file is part of openfx-supportext <https://github.com/opennucleon/openfx-supportext>,
  * (C) 2018-2021 The Natron Developers
  * (C) 2013-2018 INRIA
  *
@@ -74,7 +74,7 @@ GenericTrackerPlugin::GenericTrackerPlugin(OfxImageEffectHandle handle)
     _prevButton = fetchPushButtonParam(kParamTrackingPrevious);
     _nextButton = fetchPushButtonParam(kParamTrackingNext);
     _forwardButton = fetchPushButtonParam(kParamTrackingForward);
-    _instanceName = fetchStringParam(kNatronOfxParamStringSublabelName);
+    _instanceName = fetchStringParam(kNucleonOfxParamStringSublabelName);
     assert(_backwardButton && _prevButton && _nextButton && _forwardButton && _instanceName);
 }
 
@@ -190,7 +190,7 @@ genericTrackerDescribe(ImageEffectDescriptor &desc)
 
     ///We support multi-resolution (which does not mean we support render scale)
     desc.setSupportsMultiResolution(kSupportsMultiResolution);
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
     desc.setChannelSelector(ePixelComponentNone);
 #endif
 }
@@ -233,7 +233,7 @@ void
 genericTrackerDescribePointParameters(ImageEffectDescriptor &desc,
                                       PageParamDescriptor* page)
 {
-    ///Declare the name first so that in Natron it appears as the first column in the multi instance
+    ///Declare the name first so that in Nucleon it appears as the first column in the multi instance
     // name
     {
         StringParamDescriptor* param = desc.defineStringParam(kParamTrackingLabel);
@@ -357,7 +357,7 @@ TrackerRegionInteract::draw(const DrawArgs &args)
 
     bool hiDPI = _hiDPI ? _hiDPI->getValue() : false;
     double screenPixelRatio = hiDPI ? 2 : 1;
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
     screenPixelRatio *= args.screenPixelRatio;
     hiDPI |= args.screenPixelRatio > 1;
 #endif

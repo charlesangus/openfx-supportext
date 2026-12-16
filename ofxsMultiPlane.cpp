@@ -1,6 +1,6 @@
 /* -*- mode: c++; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4; -*- */
 /* ***** BEGIN LICENSE BLOCK *****
- * This file is part of openfx-supportext <https://github.com/NatronGitHub/openfx-supportext>,
+ * This file is part of openfx-supportext <https://github.com/opennucleon/openfx-supportext>,
  * (C) 2018-2021 The Natron Developers
  * (C) 2013-2018 INRIA
  *
@@ -21,7 +21,7 @@
 /*
  * Helper functions to implement plug-ins that support kFnOfxImageEffectPlaneSuite v2
  * In order to use these functions the following condition must be met:
- *#if defined(OFX_EXTENSIONS_NUKE) && defined(OFX_EXTENSIONS_NATRON)
+ *#if defined(OFX_EXTENSIONS_NUKE) && defined(OFX_EXTENSIONS_NUCLEON)
 
    if (fetchSuite(kFnOfxImageEffectPlaneSuite, 2) &&  // for clipGetImagePlane
    getImageEffectHostDescription()->supportsDynamicChoices && // for dynamic layer choices
@@ -44,7 +44,7 @@ using std::set;
 static bool gHostSupportsMultiPlaneV1 = false;
 static bool gHostSupportsMultiPlaneV2 = false;
 static bool gHostSupportsDynamicChoices = false;
-static bool gHostIsNatron3OrGreater = false;
+static bool gHostIsNucleon3OrGreater = false;
 
 static const char* rgbaComps[4] = {"R", "G", "B", "A"};
 static const char* rgbComps[3] = {"R", "G", "B"};
@@ -313,7 +313,7 @@ ImagePlaneDesc::mapNCompsToColorPlane(int nComps)
 }
 
 static ImagePlaneDesc
-ofxCustomCompToNatronComp(const std::string& comp)
+ofxCustomCompToNucleonComp(const std::string& comp)
 {
     std::string planeID, planeLabel, channelsLabel;
     std::vector<std::string> channels;
@@ -337,7 +337,7 @@ ImagePlaneDesc::mapOFXPlaneStringToPlane(const std::string& ofxPlane)
     } else if (ofxPlane == kFnOfxImagePlaneStereoDisparityRight) {
         return ImagePlaneDesc::getDisparityRightComponents();
     } else {
-        return ofxCustomCompToNatronComp(ofxPlane);
+        return ofxCustomCompToNucleonComp(ofxPlane);
     }
 }
 
@@ -350,7 +350,7 @@ ImagePlaneDesc::mapOFXComponentsTypeStringToPlanes(const std::string& ofxCompone
         *plane = ImagePlaneDesc::getAlphaComponents();
     } else if (ofxComponents == kOfxImageComponentRGB) {
         *plane = ImagePlaneDesc::getRGBComponents();
-    }else if (ofxComponents == kNatronOfxImageComponentXY) {
+    }else if (ofxComponents == kNucleonOfxImageComponentXY) {
         *plane = ImagePlaneDesc::getXYComponents();
     } else if (ofxComponents == kOfxImageComponentNone) {
         *plane = ImagePlaneDesc::getNoneComponents();
@@ -361,33 +361,33 @@ ImagePlaneDesc::mapOFXComponentsTypeStringToPlanes(const std::string& ofxCompone
         *plane = ImagePlaneDesc::getDisparityLeftComponents();
         *pairedPlane = ImagePlaneDesc::getDisparityRightComponents();
     } else {
-        *plane = ofxCustomCompToNatronComp(ofxComponents);
+        *plane = ofxCustomCompToNucleonComp(ofxComponents);
     }
 
 } // mapOFXComponentsTypeStringToPlanes
 
 
 static std::string
-natronCustomCompToOfxComp(const ImagePlaneDesc &comp)
+nucleonCustomCompToOfxComp(const ImagePlaneDesc &comp)
 {
     std::stringstream ss;
     const std::vector<std::string>& channels = comp.getChannels();
     const std::string& planeID = comp.getPlaneID();
     const std::string& planeLabel = comp.getPlaneLabel();
     const std::string& channelsLabel = comp.getChannelsLabel();
-    ss << kNatronOfxImageComponentsPlaneName << planeID;
+    ss << kNucleonOfxImageComponentsPlaneName << planeID;
     if (!planeLabel.empty()) {
-        ss << kNatronOfxImageComponentsPlaneLabel << planeLabel;
+        ss << kNucleonOfxImageComponentsPlaneLabel << planeLabel;
     }
     if (!channelsLabel.empty()) {
-        ss << kNatronOfxImageComponentsPlaneChannelsLabel << channelsLabel;
+        ss << kNucleonOfxImageComponentsPlaneChannelsLabel << channelsLabel;
     }
     for (std::size_t i = 0; i < channels.size(); ++i) {
-        ss << kNatronOfxImageComponentsPlaneChannel << channels[i];
+        ss << kNucleonOfxImageComponentsPlaneChannel << channels[i];
     }
 
     return ss.str();
-} // natronCustomCompToOfxComp
+} // nucleonCustomCompToOfxComp
 
 
 std::string
@@ -404,7 +404,7 @@ ImagePlaneDesc::mapPlaneToOFXPlaneString(const ImagePlaneDesc& plane)
     } else if ( plane == ImagePlaneDesc::getDisparityRightComponents() ) {
         return kFnOfxImagePlaneStereoDisparityRight;
     } else {
-        return natronCustomCompToOfxComp(plane);
+        return nucleonCustomCompToOfxComp(plane);
     }
 
 }
@@ -421,7 +421,7 @@ ImagePlaneDesc::mapPlaneToOFXComponentsTypeString(const ImagePlaneDesc& plane)
     } else if ( plane == ImagePlaneDesc::getRGBAComponents() ) {
         return kOfxImageComponentRGBA;
     } else if ( plane == ImagePlaneDesc::getXYComponents() ) {
-        return kNatronOfxImageComponentXY;
+        return kNucleonOfxImageComponentXY;
     } else if ( plane == ImagePlaneDesc::getBackwardMotionComponents() ||
                plane == ImagePlaneDesc::getForwardMotionComponents()) {
         return kFnOfxImageComponentMotionVectors;
@@ -429,7 +429,7 @@ ImagePlaneDesc::mapPlaneToOFXComponentsTypeString(const ImagePlaneDesc& plane)
                plane == ImagePlaneDesc::getDisparityRightComponents()) {
         return kFnOfxImageComponentStereoDisparity;
     } else {
-        return natronCustomCompToOfxComp(plane);
+        return nucleonCustomCompToOfxComp(plane);
     }
 }
 
@@ -943,7 +943,7 @@ MultiPlaneEffect::changedClip(const InstanceChangedArgs & /*args*/, const std::s
 {
     _imp->refreshSelectorsVisibility();
 
-    if (gHostIsNatron3OrGreater && clipName == kOfxImageEffectOutputClipName) {
+    if (gHostIsNucleon3OrGreater && clipName == kOfxImageEffectOutputClipName) {
         _imp->buildChannelMenus();
     }
 }
@@ -951,8 +951,8 @@ MultiPlaneEffect::changedClip(const InstanceChangedArgs & /*args*/, const std::s
 void
 MultiPlaneEffect::getClipPreferences(ClipPreferencesSetter &clipPreferences)
 {
-    // Refresh the channel menus on Natron < 3 or if it has never been refreshed, otherwise this is done in clipChanged in Natron >= 3
-    if (!gHostIsNatron3OrGreater) {
+    // Refresh the channel menus on Nucleon < 3 or if it has never been refreshed, otherwise this is done in clipChanged in Nucleon >= 3
+    if (!gHostIsNucleon3OrGreater) {
         _imp->buildChannelMenus();
     }
 
@@ -1174,13 +1174,13 @@ MultiPlaneEffect::getPlaneNeeded(const std::string& paramName,
         found->second.param->getValue(choice_i);
 
         if ( (0 <= choice_i) && ( choice_i < found->second.param->getNOptions() ) ) {
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
             found->second.param->getEnum(choice_i, selectedOptionID);
             if (selectedOptionID.empty()) {
 #endif
                 found->second.param->getOption(choice_i, selectedOptionID);
                 compareWithID = false;
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
             }
 #endif
         } else {
@@ -1373,16 +1373,16 @@ MultiPlaneEffect::getPlaneNeeded(const std::string& paramName,
 static void refreshHostFlags()
 {
     gHostSupportsDynamicChoices = false;
-    gHostIsNatron3OrGreater = false;
+    gHostIsNucleon3OrGreater = false;
     gHostSupportsMultiPlaneV1 = false;
     gHostSupportsMultiPlaneV2 = false;
 
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
     if (getImageEffectHostDescription()->supportsDynamicChoices) {
         gHostSupportsDynamicChoices = true;
     }
-    if (getImageEffectHostDescription()->isNatron && getImageEffectHostDescription()->versionMajor >= 3) {
-        gHostIsNatron3OrGreater = true;
+    if (getImageEffectHostDescription()->isNucleon && getImageEffectHostDescription()->versionMajor >= 3) {
+        gHostIsNucleon3OrGreater = true;
     }
 
 #endif

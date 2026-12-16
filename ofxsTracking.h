@@ -1,6 +1,6 @@
 /* -*- mode: c++; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4; -*- */
 /* ***** BEGIN LICENSE BLOCK *****
- * This file is part of openfx-supportext <https://github.com/NatronGitHub/openfx-supportext>,
+ * This file is part of openfx-supportext <https://github.com/opennucleon/openfx-supportext>,
  * (C) 2018-2021 The Natron Developers
  * (C) 2013-2018 INRIA
  *
@@ -26,8 +26,8 @@
 #define openfx_supportext_ofxsTracking_h
 
 #include "ofxsImageEffect.h"
-#ifdef OFX_EXTENSIONS_NATRON
-#include "ofxNatron.h"
+#ifdef OFX_EXTENSIONS_NUCLEON
+#include "ofxNucleon.h"
 #endif
 #include "ofxsMacros.h"
 #include "ofxsOGLHiDPI.h"
@@ -68,23 +68,23 @@
 #define kParamTrackingSearchBoxTopRightLabel "Search Area Top Right"
 #define kParamTrackingSearchBoxTopRightHint "The top right corner of the search area. The coordinates are relative to the center point."
 
-#define kParamTrackingPrevious kNatronParamTrackingPrevious
+#define kParamTrackingPrevious kNucleonParamTrackingPrevious
 #define kParamTrackingPreviousLabel "Track Previous"
 #define kParamTrackingPreviousHint "Track pattern to previous frame"
 
-#define kParamTrackingNext kNatronParamTrackingNext
+#define kParamTrackingNext kNucleonParamTrackingNext
 #define kParamTrackingNextLabel "Track Next"
 #define kParamTrackingNextHint "Track pattern to next frame"
 
-#define kParamTrackingBackward kNatronParamTrackingBackward
+#define kParamTrackingBackward kNucleonParamTrackingBackward
 #define kParamTrackingBackwardLabel "Track Backward"
 #define kParamTrackingBackwardHint "Track pattern to the beginning of the sequence"
 
-#define kParamTrackingForward kNatronParamTrackingForward
+#define kParamTrackingForward kNucleonParamTrackingForward
 #define kParamTrackingForwardLabel "Track Forward"
 #define kParamTrackingForwardHint "Track pattern to the end of the sequence"
 
-#define kParamTrackingLabel kNatronOfxParamStringSublabelName // defined in ofxNatron.h
+#define kParamTrackingLabel kNucleonOfxParamStringSublabelName // defined in ofxNucleon.h
 #define kParamTrackingLabelLabel "Track Name"
 #define kParamTrackingLabelHint "The name of the track, as it appears in the user interface."
 #define kParamTrackingLabelDefault "Track"
@@ -245,7 +245,7 @@ public:
         _innerTopRight = effect->fetchDouble2DParam(kParamTrackingPatternBoxTopRight);
         _outerBtmLeft = effect->fetchDouble2DParam(kParamTrackingSearchBoxBtmLeft);
         _outerTopRight = effect->fetchDouble2DParam(kParamTrackingSearchBoxTopRight);
-        _name = effect->fetchStringParam(kNatronOfxParamStringSublabelName);
+        _name = effect->fetchStringParam(kNucleonOfxParamStringSublabelName);
         if ( effect->paramExists(kParamHiDPI) ) {
             _hiDPI = effect->fetchBooleanParam(kParamHiDPI);
             assert(_hiDPI);
