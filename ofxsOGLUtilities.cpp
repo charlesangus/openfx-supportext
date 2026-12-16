@@ -1,6 +1,6 @@
 /* -*- mode: c++; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4; -*- */
 /* ***** BEGIN LICENSE BLOCK *****
- * This file is part of openfx-supportext <https://github.com/NatronGitHub/openfx-supportext>,
+ * This file is part of openfx-supportext <https://github.com/opennucleon/openfx-supportext>,
  * (C) 2018-2021 The Natron Developers
  * (C) 2013-2018 INRIA
  *
@@ -63,7 +63,7 @@ ofxsLoadOpenGLOnce()
 #if !defined(_WIN32) && !defined(__CYGWIN__) && !defined(__APPLE__) && !defined(__HAIKU__)
     bool glLoaded = false;
     const char *onWayland = getenv("WAYLAND_DISPLAY");
-    const char *disableWayland = getenv("NATRON_DISABLE_WAYLAND");
+    const char *disableWayland = getenv("NUCLEON_DISABLE_WAYLAND");
     if (onWayland && onWayland[0] != '\0' && !disableWayland) {
         glLoaded = gladLoadEGL();
     } else {

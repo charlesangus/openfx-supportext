@@ -1,6 +1,6 @@
 /* -*- mode: c++; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4; -*- */
 /* ***** BEGIN LICENSE BLOCK *****
- * This file is part of openfx-supportext <https://github.com/NatronGitHub/openfx-supportext>,
+ * This file is part of openfx-supportext <https://github.com/opennucleon/openfx-supportext>,
  * (C) 2018-2021 The Natron Developers
  * (C) 2013-2018 INRIA
  *
@@ -21,7 +21,7 @@
 /*
  * Helper functions to implement plug-ins that support kFnOfxImageEffectPlaneSuite v2
  * In order to use these functions the following condition must be met:
- *#if defined(OFX_EXTENSIONS_NUKE) && defined(OFX_EXTENSIONS_NATRON)
+ *#if defined(OFX_EXTENSIONS_NUKE) && defined(OFX_EXTENSIONS_NUCLEON)
 
     if (OFX::fetchSuite(kFnOfxImageEffectPlaneSuite, 2) &&  // for clipGetImagePlane
         OFX::getImageEffectHostDescription()->supportsDynamicChoices && // for dynamic layer choices
@@ -41,8 +41,8 @@
 
 #include "ofxsImageEffect.h"
 #include "ofxsMacros.h"
-#ifdef OFX_EXTENSIONS_NATRON
-#include "ofxNatron.h"
+#ifdef OFX_EXTENSIONS_NUCLEON
+#include "ofxNucleon.h"
 #endif
 
 
@@ -97,20 +97,20 @@
  The generic way of describing a layer is done as such:
  
 
- kNatronOfxImageComponentsPlaneName +
+ kNucleonOfxImageComponentsPlaneName +
  planeName +
- <optional> kNatronOfxImageComponentsPlaneLabel + planeLabel +
- <optional> kNatronOfxImageComponentsPlaneChannelsLabel + channelsLabel +
- kNatronOfxImageComponentsPlaneChannel + channel1Name +
- kNatronOfxImageComponentsPlaneChannel + channel2Name +
- kNatronOfxImageComponentsPlaneChannel + channel3Name
+ <optional> kNucleonOfxImageComponentsPlaneLabel + planeLabel +
+ <optional> kNucleonOfxImageComponentsPlaneChannelsLabel + channelsLabel +
+ kNucleonOfxImageComponentsPlaneChannel + channel1Name +
+ kNucleonOfxImageComponentsPlaneChannel + channel2Name +
+ kNucleonOfxImageComponentsPlaneChannel + channel3Name
 
  Examples:
 
- kNatronOfxImageComponentsPlaneName + "fr.unique.id.position" + kNatronOfxImageComponentsPlaneLabel + "Position" + kNatronOfxImageComponentsPlaneChannel + "X" + kNatronOfxImageComponentsPlaneChannel + "Y" + kNatronOfxImageComponentsPlaneChannel + "Z"
+ kNucleonOfxImageComponentsPlaneName + "fr.unique.id.position" + kNucleonOfxImageComponentsPlaneLabel + "Position" + kNucleonOfxImageComponentsPlaneChannel + "X" + kNucleonOfxImageComponentsPlaneChannel + "Y" + kNucleonOfxImageComponentsPlaneChannel + "Z"
 
 
- kNatronOfxImageComponentsPlaneName + "DisparityLeft" + kNatronOfxImageComponentsPlaneChannelsLabel + "Disparity" + kNatronOfxImageComponentsPlaneChannel + "X" + kNatronOfxImageComponentsPlaneChannel + "Y"
+ kNucleonOfxImageComponentsPlaneName + "DisparityLeft" + kNucleonOfxImageComponentsPlaneChannelsLabel + "Disparity" + kNucleonOfxImageComponentsPlaneChannel + "X" + kNucleonOfxImageComponentsPlaneChannel + "Y"
 
  
  A multi-planar effect is expected to set the kFnOfxImageEffectPropMultiPlanar property to 1 on the image effect descritpor.
@@ -125,7 +125,7 @@
  
  OpenFX only defines kOfxImageComponentRGBA, kOfxImageComponentRGB, kOfxImageComponentAlpha for default components type.
  However, an effect may still be able to process 2-channel image and be non multi-planar aware.
- To enable this, we also define kNatronOfxImageComponentXY as a components type that can be used in the getClipPreferences action and can be indicated
+ To enable this, we also define kNucleonOfxImageComponentXY as a components type that can be used in the getClipPreferences action and can be indicated
  on a 2-channel image.
  
  Support for Nuke:
@@ -163,19 +163,19 @@
  Planes and components are different things. A plane is a unique image label of a certain components type. 
  The components define how many channels are present in an image plane.
  
- With the Natron extension, planes encoded directly their components type along them. This is not the case with the
+ With the Nucleon extension, planes encoded directly their components type along them. This is not the case with the
  Nuke multi-plane suite V1 where components types and planes are hard-coded.
  
  To sum-up:
  
- - Planes defined in the Natron extension form indicate directly their components type, in the form
+ - Planes defined in the Nucleon extension form indicate directly their components type, in the form
 
- kNatronOfxImageComponentsPlaneName + planeName +
- <optional> kNatronOfxImageComponentsPlaneLabel + planeLabel +
- <optional> kNatronOfxImageComponentsPlaneChannelsLabel + channelsLabel +
- kNatronOfxImageComponentsPlaneChannel + channel1Name +
- kNatronOfxImageComponentsPlaneChannel + channel2Name +
- kNatronOfxImageComponentsPlaneChannel + channel3Name
+ kNucleonOfxImageComponentsPlaneName + planeName +
+ <optional> kNucleonOfxImageComponentsPlaneLabel + planeLabel +
+ <optional> kNucleonOfxImageComponentsPlaneChannelsLabel + channelsLabel +
+ kNucleonOfxImageComponentsPlaneChannel + channel1Name +
+ kNucleonOfxImageComponentsPlaneChannel + channel2Name +
+ kNucleonOfxImageComponentsPlaneChannel + channel3Name
 
 - Planes defined in the Nuke multi-plane suite have hard-coded components type (see Support for Nuke above)
 
@@ -310,7 +310,7 @@ class ImagePlaneDesc
      *  kFnOfxImagePlaneForwardMotionVector
      *  kFnOfxImagePlaneStereoDisparityLeft
      *  kFnOfxImagePlaneStereoDisparityRight
-     *  Or any plane encoded in the format specified by the Natron multi-plane extension.
+     *  Or any plane encoded in the format specified by the Nucleon multi-plane extension.
      * This function CANNOT be used to map the color plane, instead use mapNCompsToColorPlane.
      *
      * This function returns an empty plane desc upon failure.
@@ -320,9 +320,9 @@ class ImagePlaneDesc
     /**
      * @brief Maps OpenFX components string to a plane, optionnally also to a paired plane in the case of disparity/motion vectors.
      * @param ofxComponents Must be a string between
-     * kOfxImageComponentRGBA, kOfxImageComponentRGB, kOfxImageComponentAlpha, kNatronOfxImageComponentXY, kOfxImageComponentNone
+     * kOfxImageComponentRGBA, kOfxImageComponentRGB, kOfxImageComponentAlpha, kNucleonOfxImageComponentXY, kOfxImageComponentNone
      * or kFnOfxImageComponentStereoDisparity or kFnOfxImageComponentMotionVectors
-     * Or any plane encoded in the format specified by the Natron multi-plane extension.
+     * Or any plane encoded in the format specified by the Nucleon multi-plane extension.
      **/
     static void mapOFXComponentsTypeStringToPlanes(const std::string& ofxComponents, ImagePlaneDesc* plane, ImagePlaneDesc* pairedPlane);
 
@@ -335,9 +335,9 @@ class ImagePlaneDesc
     /**
      * @brief Returns an OpenFX encoded string representing the components type of the plane.
      * @returns One of the following strings:
-     * kOfxImageComponentRGBA, kOfxImageComponentRGB, kOfxImageComponentAlpha, kNatronOfxImageComponentXY, kOfxImageComponentNone
+     * kOfxImageComponentRGBA, kOfxImageComponentRGB, kOfxImageComponentAlpha, kNucleonOfxImageComponentXY, kOfxImageComponentNone
      * or kFnOfxImageComponentStereoDisparity or kFnOfxImageComponentMotionVectors
-     * Or any plane encoded in the format specified by the Natron multi-plane extension.
+     * Or any plane encoded in the format specified by the Nucleon multi-plane extension.
      **/
     static std::string mapPlaneToOFXComponentsTypeString(const ImagePlaneDesc& plane);
 
@@ -500,7 +500,7 @@ public:
     virtual OfxStatus getClipComponents(const ClipComponentsArguments& args, ClipComponentsSetter& clipComponents) OVERRIDE;
 
     /**
-     * @brief Force a refresh of the channel selectors. This should in general not be called as this is done for you in changedClip() in Natron > 3
+     * @brief Force a refresh of the channel selectors. This should in general not be called as this is done for you in changedClip() in Nucleon > 3
      * or getClipPreferences for any other host.
      **/
     void refreshPlaneChoiceMenus();
